@@ -4,7 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ordination of Felix Oyende Matengo</title>
-  <meta name="description" content="Diaconal and priestly ordination of Felix Oyende Matengo in Rome — celebrations, prayer and support, accommodation, FAQ and RSVP.">
+  <meta name="description" content="Priestly ordination of Felix Oyende Matengo in Rome (22 May 2027) — celebrations, prayer and support, accommodation, Diaconate recording, FAQ and RSVP.">
+  <link rel="canonical" href="https://matengo.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://matengo.vercel.app/">
+  <meta property="og:title" content="Ordination of Felix Oyende Matengo — Rome 2026–2027">
+  <meta property="og:description" content="Join Felix Oyende Matengo for his Priestly Ordination in Rome on 22 May 2027 — schedule, prayer and support, accommodation, Diaconate recording, FAQ and RSVP.">
+  <meta property="og:image" content="https://matengo.vercel.app/images/st-peters.jpg">
+  <meta property="og:image:alt" content="St. Peter's Basilica in Rome — Ordination of Felix Oyende Matengo">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ordination of Felix Oyende Matengo — Rome 2026–2027">
+  <meta name="twitter:description" content="Priestly ordination in Rome on 22 May 2027 — schedule, prayer and support, accommodation, Diaconate recording, FAQ and RSVP.">
+  <meta name="twitter:image" content="https://matengo.vercel.app/images/st-peters.jpg">
   <meta name="theme-color" content="#0D1B2A">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230D1B2A'/%3E%3Cpath d='M14 5h4v8h8v4h-8v10h-4V17H6v-4h8z' fill='%23C5A85C'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,14 +36,13 @@
         <span><span data-bind="firstName">Felix</span> <span class="nav__brand-sub" data-i18n="nav.sub">Ordinations</span></span>
       </a>
       <ul class="nav__links" id="nav-links">
-        <li><a href="#home" data-i18n="nav.home">Home</a></li>
         <li><a href="#celebrations" data-i18n="nav.celebrations">Celebrations</a></li>
-        <li><a href="#support" data-i18n="nav.support">Prayer and Support</a></li>
+        <li><a href="#support" data-i18n="nav.support">Prayer &amp; Support</a></li>
         <li><a href="#accommodation" data-i18n="nav.stay">Accommodation</a></li>
         <li><a href="#media" data-i18n="nav.media">Media</a></li>
         <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
-        <li><a class="btn btn--primary btn--sm" href="#" data-rsvp target="_blank" rel="noopener noreferrer" data-i18n="nav.rsvp">Confirm Attendance</a></li>
+        <li><a class="btn btn--primary btn--sm" href="#" data-rsvp target="_blank" rel="noopener noreferrer"><span data-i18n="nav.rsvp">Confirm Attendance</span>&nbsp;↗</a></li>
       </ul>
       <div class="lang" data-lang>
         <span class="sr-only" id="lang-label" data-i18n="lang.label">Language</span>
@@ -50,7 +61,7 @@
           </ul>
         </div>
       </div>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links">
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
         <span class="nav__toggle-bar"></span><span class="nav__toggle-bar"></span>
         <span class="sr-only" data-i18n="nav.menu">Menu</span>
       </button>
@@ -67,7 +78,7 @@
         <h1 class="hero__name reveal" data-bind="displayName">Felix Oyende Matengo</h1>
 
         <blockquote class="hero__quote reveal">
-          <p data-i18n="hero.quote">«You did not choose me, but I chose you and appointed you so that you might go and bear fruit»</p>
+          <p data-i18n="hero.quote">“You did not choose me, but I chose you and appointed you so that you might go and bear fruit”</p>
           <cite data-i18n="hero.cite">Jn 15:16</cite>
         </blockquote>
 
@@ -100,7 +111,7 @@
         <p class="countdown__done" hidden></p>
 
         <div class="hero__actions reveal">
-          <a class="btn btn--gold" href="#" data-rsvp target="_blank" rel="noopener noreferrer" data-i18n="hero.reply">Confirm Attendance / RSVP</a>
+          <a class="btn btn--gold" href="#" data-rsvp target="_blank" rel="noopener noreferrer"><span data-i18n="hero.reply">Confirm Attendance</span>&nbsp;↗</a>
           <a class="btn btn--ghost-light" href="#celebrations" data-i18n="hero.view">View Celebrations</a>
         </div>
       </div>
@@ -141,14 +152,30 @@
 
     <!-- ============ CELEBRATIONS ============ -->
     <section class="section section--navy" id="celebrations">
-      <div class="container container--narrow">
+      <div class="container">
         <header class="section__head reveal">
           <p class="eyebrow eyebrow--gold" data-i18n="cel.eyebrow">Rome</p>
           <h2 class="h2" data-i18n="cel.title">The Celebrations in Rome</h2>
           <p class="section__lede" data-i18n="cel.lede">Schedule of both ordinations and Thanksgiving Masses</p>
           <div class="divider divider--light" aria-hidden="true"><span>✟</span></div>
         </header>
-        <ol class="steps" data-celebrations></ol>
+        <div class="cel-layout">
+          <ol class="steps" data-celebrations></ol>
+          <aside class="cel-aside reveal" data-cel-aside>
+            <p class="eyebrow eyebrow--gold" data-i18n="cel.next.lbl">Next Celebration</p>
+            <h3 class="cel-aside__title" data-i18n="cel.priesthood.title">Priestly Ordination</h3>
+            <dl class="cel-aside__meta">
+              <div><dt data-i18n="cel.date.lbl">Date</dt><dd data-bind="nextDate">Saturday, 22 May 2027</dd></div>
+              <div><dt data-i18n="cel.time.lbl">Time</dt><dd data-bind="nextTime">10:00 AM (Rome time) · doors open at 9:00 AM</dd></div>
+              <div><dt data-i18n="cel.venue.lbl">Venue</dt><dd><span data-i18n="place.eugene">Basilica of Saint Eugene</span><br>Viale delle Belle Arti, 10, 00196 Rome</dd></div>
+            </dl>
+            <div class="cel-aside__actions">
+              <a class="btn btn--gold btn--sm btn--block" href="#" data-gcal="priesthood" target="_blank" rel="noopener noreferrer"><span data-i18n="cel.gcal">Add to Google Calendar</span>&nbsp;↗</a>
+              <button type="button" class="btn btn--ghost-light btn--sm btn--block" data-ics="priesthood" data-i18n="cel.ics">Download Calendar (.ics)</button>
+            </div>
+            <a class="step__link cel-aside__dir" href="https://maps.google.com/?q=Basilica+di+Sant'Eugenio+Roma" target="_blank" rel="noopener noreferrer"><span data-i18n="cel.directions">Directions</span>&nbsp;↗</a>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -163,16 +190,16 @@
         </header>
 
         <div class="prayer-card prayer-card--compact reveal">
-          <p class="prayer-card__text" data-i18n="sup.first">«First and above all, pray for me»</p>
+          <p class="prayer-card__text" data-i18n="sup.first">“First and above all, pray for me”</p>
           <p class="prayer-card__sub" data-i18n="sup.firstSub">For fidelity, holiness, apostolic zeal, and fruitfulness in sacred ministry.</p>
         </div>
 
-        <div class="card-grid card-grid--3">
+        <div class="card-grid card-grid--3 card-grid--prayer">
           <article class="tab-card reveal">
             <p class="tab-card__num" data-i18n="sup.mass.lbl">Holy Sacrifice</p>
             <h3 class="h3" data-i18n="sup.mass.t">Offer a Mass</h3>
             <blockquote class="quote">
-              <p data-i18n="sup.mass.q">«All the good works in the world are not equal to the Holy Sacrifice of the Mass because they are the works of men; but the Mass is the work of God.»</p>
+              <p data-i18n="sup.mass.q">“All the good works in the world are not equal to the Holy Sacrifice of the Mass because they are the works of men; but the Mass is the work of God.”</p>
               <cite data-i18n="sup.vianney1">— St. John Vianney (the Curé of Ars)</cite>
             </blockquote>
           </article>
@@ -180,16 +207,16 @@
             <p class="tab-card__num" data-i18n="sup.rosary.lbl">Contemplation</p>
             <h3 class="h3" data-i18n="sup.rosary.t">Pray a Rosary</h3>
             <blockquote class="quote">
-              <p data-i18n="sup.rosary.q">«The Hail Mary is a prayer that never tires.»</p>
+              <p data-i18n="sup.rosary.q">“The Hail Mary is a prayer that never tires.”</p>
               <cite data-i18n="sup.vianney2">— St. John Vianney</cite>
             </blockquote>
-            <p class="tab-card__foot"><a class="link" href="https://multimedia.opusdei.org/doc/pdf/How%20to%20Pray%20the%20Rosary20241009131546328967.pdf" target="_blank" rel="noopener"><span data-i18n="sup.rosary.guide">How to Pray the Rosary (Guide)</span>&nbsp;↗</a></p>
+            <p class="tab-card__foot"><a class="link" href="https://multimedia.opusdei.org/doc/pdf/How%20to%20Pray%20the%20Rosary20241009131546328967.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="sup.rosary.guide">How to Pray the Rosary (Guide)</span>&nbsp;↗</a></p>
           </article>
           <article class="tab-card reveal">
             <p class="tab-card__num" data-i18n="sup.memo.lbl">Marian Protection</p>
             <h3 class="h3" data-i18n="sup.memo.t">Pray the Memorare</h3>
             <blockquote class="quote">
-              <p data-i18n="sup.memo.q">«Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession, was left unaided. Inspired by this confidence I fly unto you, O Virgin of virgins, my Mother. To you do I come, before you I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in your mercy hear and answer me. Amen.»</p>
+              <p data-i18n="sup.memo.q">“Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession, was left unaided. Inspired by this confidence I fly unto you, O Virgin of virgins, my Mother. To you do I come, before you I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in your mercy hear and answer me. Amen.”</p>
             </blockquote>
           </article>
         </div>
@@ -268,7 +295,7 @@
             </p>
           </article>
         </div>
-        <span class="sr-only" id="copy-status" aria-live="polite"></span>
+        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
       </div>
     </section>
 
@@ -286,40 +313,40 @@
             <p class="tab-card__num"><span data-i18n="stay.area">Area</span> 1</p>
             <h3 class="h3">Prati &amp; Flaminio</h3>
             <ul class="linklist">
-              <li><a href="https://www.casaperferiemargherita.it/" target="_blank" rel="noopener">Casa Beata M. Margherita Caiani</a></li>
-              <li><a href="https://www.casamariaimmacolata.it/" target="_blank" rel="noopener">Casa Maria Immacolata</a></li>
-              <li><a href="https://www.filarmonicahouse.it/" target="_blank" rel="noopener">Filarmonica House</a></li>
-              <li><a href="https://trinitadeimonti.net/it/casa-per-ferie-san-giuseppe/" target="_blank" rel="noopener">Casa per Ferie San Giuseppe</a></li>
+              <li><a href="https://www.casaperferiemargherita.it/" target="_blank" rel="noopener noreferrer">Casa Beata M. Margherita Caiani</a></li>
+              <li><a href="https://www.casamariaimmacolata.it/" target="_blank" rel="noopener noreferrer">Casa Maria Immacolata</a></li>
+              <li><a href="https://www.filarmonicahouse.it/" target="_blank" rel="noopener noreferrer">Filarmonica House</a></li>
+              <li><a href="https://trinitadeimonti.net/it/casa-per-ferie-san-giuseppe/" target="_blank" rel="noopener noreferrer">Casa per Ferie San Giuseppe</a></li>
             </ul>
-            <p class="tab-card__foot" data-i18n="stay.a1.note">Close to Basilica di Sant'Eugenio</p>
+            <p class="tab-card__foot" data-i18n="stay.a1.note">Close to Basilica of Saint Eugene</p>
           </article>
           <article class="tab-card reveal">
             <p class="tab-card__num"><span data-i18n="stay.area">Area</span> 2</p>
             <h3 class="h3" data-i18n="stay.a2.t">Near St. Peter's Basilica</h3>
             <ul class="linklist">
-              <li><a href="https://www.casapaolosesto.it/it/" target="_blank" rel="noopener">Casa Paolo VI</a></li>
-              <li><a href="https://fraternadomus.it/dove/roma-centro/" target="_blank" rel="noopener">Fraterna Domus</a></li>
-              <li><a href="https://www.casaperferie-suorelourdes.it/" target="_blank" rel="noopener">Ntra. Señora de Lourdes (Sistina)</a></li>
+              <li><a href="https://www.casapaolosesto.it/it/" target="_blank" rel="noopener noreferrer">Casa Paolo VI</a></li>
+              <li><a href="https://fraternadomus.it/dove/roma-centro/" target="_blank" rel="noopener noreferrer">Fraterna Domus</a></li>
+              <li><a href="https://www.casaperferie-suorelourdes.it/" target="_blank" rel="noopener noreferrer">Ntra. Señora de Lourdes (Sistina)</a></li>
             </ul>
           </article>
           <article class="tab-card reveal">
             <p class="tab-card__num"><span data-i18n="stay.area">Area</span> 3</p>
             <h3 class="h3">Aurelia</h3>
             <ul class="linklist">
-              <li><a href="https://www.novadomusaurelia.it/" target="_blank" rel="noopener">Nova Domus Aurelia</a></li>
-              <li><a href="https://obrerasdelacruz-roma.it/" target="_blank" rel="noopener">Obreras de la Cruz</a></li>
-              <li><a href="https://www.rosminiane.it/comunita-suore-rosminiane/comunita-di-roma/" target="_blank" rel="noopener">Suore Rosminiane</a></li>
-              <li><a href="https://ancellecristoreroma.org/" target="_blank" rel="noopener">Istituto Piccole Ancelle di Cristo Re</a></li>
-              <li><a href="https://www.hotelcasatranoiroma.com/" target="_blank" rel="noopener">Casa Tra Noi</a></li>
-              <li><a href="https://www.casaravascosanpietro.com/" target="_blank" rel="noopener">Casa per ferie Ravasco San Pietro</a></li>
+              <li><a href="https://www.novadomusaurelia.it/" target="_blank" rel="noopener noreferrer">Nova Domus Aurelia</a></li>
+              <li><a href="https://obrerasdelacruz-roma.it/" target="_blank" rel="noopener noreferrer">Obreras de la Cruz</a></li>
+              <li><a href="https://www.rosminiane.it/comunita-suore-rosminiane/comunita-di-roma/" target="_blank" rel="noopener noreferrer">Suore Rosminiane</a></li>
+              <li><a href="https://ancellecristoreroma.org/" target="_blank" rel="noopener noreferrer">Istituto Piccole Ancelle di Cristo Re</a></li>
+              <li><a href="https://www.hotelcasatranoiroma.com/" target="_blank" rel="noopener noreferrer">Casa Tra Noi</a></li>
+              <li><a href="https://www.casaravascosanpietro.com/" target="_blank" rel="noopener noreferrer">Casa per ferie Ravasco San Pietro</a></li>
             </ul>
           </article>
           <article class="tab-card reveal">
             <p class="tab-card__num"><span data-i18n="stay.area">Area</span> 4</p>
             <h3 class="h3" data-i18n="stay.a4.t">Other Independent Alternatives</h3>
             <ul class="linklist">
-              <li><a href="https://www.booking.com/searchresults.html?ss=Flaminio%2C+Roma" target="_blank" rel="noopener">Booking.com</a></li>
-              <li><a href="https://www.ospitalitareligiosa.it/" target="_blank" rel="noopener">Ospitalità e accoglienza religiosa</a></li>
+              <li><a href="https://www.booking.com/searchresults.html?ss=Flaminio%2C+Roma" target="_blank" rel="noopener noreferrer">Booking.com</a></li>
+              <li><a href="https://www.ospitalitareligiosa.it/" target="_blank" rel="noopener noreferrer">Ospitalità e accoglienza religiosa</a></li>
             </ul>
           </article>
         </div>
@@ -411,11 +438,11 @@
         </div>
         <div>
           <h3 class="contact__h" data-i18n="contact.residence">Residence in Rome</h3>
-          <p>Roman College of the Holy Cross (Cavabianca)<br>Via di Grottarossa 1375<br>00189 Rome, Italy</p>
+          <p><span data-i18n="contact.college">Roman College of the Holy Cross (Cavabianca)</span><br>Via di Grottarossa 1375<br>00189 Rome, Italy</p>
         </div>
         <div>
-          <h3 class="contact__h">Basilica di Sant'Eugenio</h3>
-          <p>Viale delle Belle Arti, 10<br>00196 Rome, Italy<br><a href="https://maps.google.com/?q=Basilica+di+Sant'Eugenio+Roma" target="_blank" rel="noopener"><span data-i18n="cel.directions">Directions</span>&nbsp;↗</a></p>
+          <h3 class="contact__h" data-i18n="place.eugene">Basilica of Saint Eugene</h3>
+          <p>Viale delle Belle Arti, 10<br>00196 Rome, Italy<br><a href="https://maps.google.com/?q=Basilica+di+Sant'Eugenio+Roma" target="_blank" rel="noopener noreferrer"><span data-i18n="cel.directions">Directions</span>&nbsp;↗</a></p>
         </div>
       </div>
       <p class="footer__meta" data-i18n="footer.meta">Rome 2026 – 2027 · Diaconate &amp; Priestly Ordination</p>

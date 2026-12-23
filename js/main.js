@@ -17,14 +17,14 @@ const ORDINATION = {
   // booklet (optional) links the Mass booklet PDF for that celebration.
   // place is a key in js/i18n.js ("place.eugene", "place.peace"); titles/descriptions are "cel.<id>.title/desc".
   celebrations: [
-    { id: "diaconate", main: true, date: "2026-11-21", time: "10:30", doors: "09:00",
+    { id: "diaconate", main: true, date: "2026-11-21", time: "10:30", doors: "09:00", durationMins: 150,
       place: "eugene", address: "Viale delle Belle Arti, 10, 00196 Rome",
       maps: "https://maps.google.com/?q=Basilica+di+Sant'Eugenio+Roma",
       booklet: "https://multimedia.opusdei.org/doc/pdf/ordenaciones%20diaconales%202026_web20261111093855098295.pdf" },
     { id: "diaconate-thanks", date: "2026-11-22", time: "12:45",
       place: "peace", address: "Viale Bruno Buozzi 75, Rome",
       maps: "https://maps.google.com/?q=Viale+Bruno+Buozzi+75+Roma" },
-    { id: "priesthood", main: true, date: "2027-05-22", time: "10:00", doors: "09:00",
+    { id: "priesthood", main: true, date: "2027-05-22", time: "10:00", doors: "09:00", durationMins: 150,
       place: "eugene", address: "Viale delle Belle Arti, 10, 00196 Rome",
       maps: "https://maps.google.com/?q=Basilica+di+Sant'Eugenio+Roma" },
     { id: "first-mass", date: "2027-05-23", time: "",
@@ -153,6 +153,67 @@ const ORDINATION = {
     tickTimer = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
   }
 
+  /* ---------- Calendar helpers (Google Calendar + .ics) ---------- */
+  const icsUtc = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+  const icsEscape = s => String(s).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
+  const celEventMeta = c => {
+    const start = atRome(c.date, c.time);
+    const end = new Date(start.getTime() + (c.durationMins || 90) * 60000);
+    return {
+      start,
+      end,
+      title: `${t(`cel.${c.id}.title`)} — ${C.displayName}`,
+      location: `${t(`place.${c.place}`)}, ${c.address}`,
+      details: `${t(`cel.${c.id}.desc`)}${c.doors ? ` (${t("cel.doors", { time: clock(c.date, c.doors) })})` : ""}\nhttps://matengo.vercel.app/`
+    };
+  };
+  const gcalUrl = c => {
+    const e = celEventMeta(c);
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: e.title,
+      dates: `${icsUtc(e.start)}/${icsUtc(e.end)}`,
+      location: e.location,
+      details: e.details
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  };
+  const buildIcs = c => {
+    const e = celEventMeta(c);
+    return [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Matengo Ordination//Rome 2026-2027//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      `UID:${c.id}-${c.date}@matengo.vercel.app`,
+      `DTSTAMP:${icsUtc(new Date())}`,
+      `DTSTART:${icsUtc(e.start)}`,
+      `DTEND:${icsUtc(e.end)}`,
+      `SUMMARY:${icsEscape(e.title)}`,
+      `LOCATION:${icsEscape(e.location)}`,
+      `DESCRIPTION:${icsEscape(e.details)}`,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n") + "\r\n";
+  };
+  const downloadIcs = c => {
+    const blob = new Blob([buildIcs(c)], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement("a"), { href: url, download: `${c.id}-${c.date}.ics` });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  $$("[data-ics]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cel = C.celebrations.find(c => c.id === btn.dataset.ics);
+      if (cel && cel.time) downloadIcs(cel);
+    });
+  });
+
   /* ---------- Celebrations timeline ---------- */
   const stepsEl = $("[data-celebrations]");
   function renderCelebrations(animate) {
@@ -164,6 +225,9 @@ const ORDINATION = {
         : `<em>${t("cel.tbc")}</em>`;
       const done = status(c.date) === "done";
       const state = done ? " is-done" : "";
+      const calLink = (!done && c.time)
+        ? `\n          <a class="step__link" href="${html(gcalUrl(c))}" target="_blank" rel="noopener noreferrer">${t("cel.addcal")}&nbsp;↗</a>`
+        : "";
       return `
         <li class="step${c.main ? " step--main" : ""}${state} reveal">
           <span class="step__mark" aria-hidden="true"></span>
@@ -172,8 +236,10 @@ const ORDINATION = {
           <p class="step__time">${when}</p>
           <p class="step__place"><strong>${t(`place.${c.place}`)}</strong><br>${html(c.address)}</p>
           <p class="step__desc">${t(`cel.${c.id}.desc`)}</p>
-          <a class="step__link" href="${html(c.maps)}" target="_blank" rel="noopener noreferrer">${t("cel.directions")}&nbsp;↗</a>${c.booklet ? `
-          <a class="step__link" href="${html(c.booklet)}" target="_blank" rel="noopener noreferrer">${t("cel.booklet")}&nbsp;↗</a>` : ""}
+          <div class="step__links">
+            <a class="step__link" href="${html(c.maps)}" target="_blank" rel="noopener noreferrer">${t("cel.directions")}&nbsp;↗</a>${c.booklet ? `
+            <a class="step__link" href="${html(c.booklet)}" target="_blank" rel="noopener noreferrer">${t("cel.booklet")}&nbsp;↗</a>` : ""}${calLink}
+          </div>
         </li>`;
     }).join("");
     $$(".reveal", stepsEl).forEach(el => animate ? observeReveal(el) : el.classList.add("is-in"));
@@ -184,9 +250,12 @@ const ORDINATION = {
     if (en.isIntersecting) { en.target.classList.add("is-in"); revealIO.unobserve(en.target); }
   }), { rootMargin: "0px 0px -8% 0px" });
   function observeReveal(el) {
-    // Stagger siblings slightly so groups settle in, not all at once
+    // Stagger siblings slightly so groups settle in; keep the hero snappier on first paint
     const sibs = [...el.parentElement.children].filter(c => c.classList.contains("reveal"));
-    el.style.transitionDelay = `${Math.min(sibs.indexOf(el), 5) * 70}ms`;
+    const inHero = Boolean(el.closest(".hero"));
+    const step = inHero ? 40 : 70;
+    const maxIdx = inHero ? 4 : 5;
+    el.style.transitionDelay = `${Math.min(sibs.indexOf(el), maxIdx) * step}ms`;
     revealIO.observe(el);
   }
 
@@ -285,13 +354,23 @@ const ORDINATION = {
       ...C,
       initial: C.firstName.charAt(0),
       deaconLong: longDate(ordDeacon.date), deaconYear: yearLine(Number(ordDeacon.date.slice(0, 4))), deaconMeta: meta(ordDeacon),
-      priestLong: longDate(ordPriest.date), priestYear: yearLine(Number(ordPriest.date.slice(0, 4))), priestMeta: meta(ordPriest)
+      priestLong: longDate(ordPriest.date), priestYear: yearLine(Number(ordPriest.date.slice(0, 4))), priestMeta: meta(ordPriest),
+      nextDate: cap(fmt(atRome(ordPriest.date, "12:00"), { weekday: "long", day: "numeric", month: "long", year: "numeric" })),
+      nextTime: `${timeWithTz(ordPriest.date, ordPriest.time)} · ${t("cel.doors", { time: clock(ordPriest.date, ordPriest.doors) })}`
     };
     $$("[data-bind]").forEach(el => {
       const v = data[el.dataset.bind];
       if (typeof v === "string" && v) el.textContent = v;
     });
     if (photo) photo.alt = t("portrait");
+
+    const asideEl = $("[data-cel-aside]");
+    if (asideEl) asideEl.hidden = !next;
+    $$("[data-gcal]").forEach(a => {
+      const cel = C.celebrations.find(c => c.id === a.dataset.gcal);
+      if (cel && cel.time) a.href = gcalUrl(cel);
+    });
+    if (toggle) toggle.setAttribute("aria-label", t("nav.menu"));
 
     // Google translates its own buttons (Submit, Required…) with hl; the questions stay as written
     $$("[data-rsvp]").forEach(a => { a.href = `${C.rsvpForm}?hl=${lang}`; });
@@ -383,7 +462,7 @@ const ORDINATION = {
   $$(".nav__links a").forEach(a => a.addEventListener("click", closeNav));
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeNav(); });
 
-  // Highlight the section in view
+  // Highlight the section in view (clear highlight when back at #home)
   const navLinks = $$('.nav__links a[href^="#"]:not([data-rsvp])');
   const sections = new Map(navLinks.map(a => [a.getAttribute("href").slice(1), a]));
   const spyIO = new IntersectionObserver(entries => entries.forEach(en => {
@@ -391,6 +470,8 @@ const ORDINATION = {
     navLinks.forEach(a => a.classList.remove("is-active"));
     sections.get(en.target.id)?.classList.add("is-active");
   }), { rootMargin: "-45% 0px -50% 0px" });
+  const homeEl = document.getElementById("home");
+  if (homeEl) spyIO.observe(homeEl);
   sections.forEach((_, id) => { const s = document.getElementById(id); if (s) spyIO.observe(s); });
 
   /* ---------- Go ---------- */

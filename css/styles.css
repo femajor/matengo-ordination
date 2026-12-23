@@ -248,17 +248,22 @@ button { font: inherit; cursor: pointer; }
 .hero__sep { align-self: center; color: var(--gold); font-size: 18px; }
 @media (min-width: 768px) { .hero__dates .hero__when-date { white-space: nowrap; } }
 .hero__when p { margin: 0; }
-.hero__when-lbl { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px !important; }
+.hero__when-lbl { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px !important; }
 .hero__when-date { font-family: var(--serif); font-size: clamp(19px, 2.1vw, 23px); line-height: 1.3; color: #fff; text-wrap: balance; }
 .hero__when-year { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--on-navy-soft); }
 .hero__when-meta { margin-top: 6px !important; font-size: 13px; letter-spacing: .04em; color: var(--on-navy-soft); }
-.hero__when-done { display: none; font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--gold-light); margin-top: 4px !important; }
-.hero__when.is-done { opacity: .6; }
-.hero__when.is-done .hero__when-done { display: block; }
+.hero__when-done { display: none; font-family: var(--serif); font-style: italic; font-size: 14px; color: var(--gold-light); margin-top: 8px !important; }
+.hero__when.is-done { opacity: 1; }
+.hero__when.is-done .hero__when-lbl { color: var(--gold); }
+.hero__when.is-done .hero__when-date { color: var(--on-navy); }
+.hero__when.is-done .hero__when-done {
+  display: inline-block; padding: 3px 12px;
+  border: 1px solid #C5A85C66; background: rgba(13, 27, 42, .45);
+}
 .hero__actions { display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap; }
 
-/* Countdown kept small so it informs without taking over */
-.countdown-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: var(--space-lg); }
+/* Countdown kept compact and centered on the hero axis */
+.countdown-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; margin-bottom: var(--space-lg); }
 .countdown { display: inline-grid; grid-template-columns: repeat(3, auto); border: 1px solid #C5A85C44; }
 .countdown__cell { padding: 6px 14px; display: flex; align-items: baseline; gap: 6px; }
 .countdown__cell + .countdown__cell { border-left: 1px solid #C5A85C44; }
@@ -304,15 +309,17 @@ button { font: inherit; cursor: pointer; }
 .letter__links { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .letter__links .link { font-weight: 500; }
 
-/* ---------- Celebrations: a quiet timeline ---------- */
+/* ---------- Celebrations: timeline + Next Celebration card ---------- */
+.cel-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: var(--space-2xl); align-items: start; max-width: 1020px; margin: 0 auto; }
 .steps { list-style: none; margin: 0 auto; padding: 0 0 0 34px; position: relative; max-width: 640px; }
+.cel-layout .steps { margin: 0; max-width: none; }
 .steps::before { content: ""; position: absolute; left: 5px; top: 10px; bottom: 10px; width: 1px; background: linear-gradient(#C5A85C, #C5A85C33); }
 .step { position: relative; padding-bottom: var(--space-xl); }
 .step:last-child { padding-bottom: 0; }
 .step p { margin: 0; }
 .step__mark { position: absolute; left: -34px; top: 6px; width: 11px; height: 11px; transform: rotate(45deg); background: var(--navy); border: 1px solid var(--gold); }
 .step--main .step__mark { background: var(--gold); }
-.step__date { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px !important; }
+.step__date { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px !important; }
 .step__badge { display: inline-block; padding: 2px 8px; border: 1px solid #C5A85C66; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); line-height: 1.4; }
 .step__title { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.25; color: #fff; margin-bottom: 6px; }
 .step--main .step__title { font-size: 27px; }
@@ -322,15 +329,32 @@ button { font: inherit; cursor: pointer; }
 .step__place { font-size: 15px; line-height: 23px; color: var(--on-navy-soft); margin-bottom: 8px !important; }
 .step__place strong { color: var(--on-navy); font-weight: 600; }
 .step__desc { font-size: 15px; line-height: 23px; color: var(--on-navy-soft); margin-bottom: 8px !important; }
+.step__links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .step__link { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--gold-light); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 5px; transition: text-decoration-color .2s; }
 .step__link:hover { text-decoration-color: var(--gold); }
-.step__link + .step__link { margin-left: 1.25rem; }
-.step.is-done { opacity: .68; }
+.step.is-done { opacity: .82; }
+
+.cel-aside {
+  background: var(--navy-2); border: 1px solid #C5A85C55;
+  outline: 1px solid #C5A85C22; outline-offset: -5px;
+  padding: 28px 26px; position: sticky; top: calc(var(--nav-h) + 24px);
+  box-shadow: var(--shadow-2);
+}
+.cel-aside .eyebrow { margin-bottom: 6px; }
+.cel-aside__title { font-family: var(--serif); font-size: 26px; font-weight: 500; line-height: 1.2; color: #fff; margin-bottom: var(--space-md); }
+.cel-aside__meta { margin: 0 0 var(--space-lg); border-top: 1px solid #C5A85C33; }
+.cel-aside__meta div { padding: 10px 0; border-bottom: 1px solid #C5A85C22; }
+.cel-aside__meta dt { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 2px; }
+.cel-aside__meta dd { margin: 0; font-size: 14px; line-height: 21px; color: var(--on-navy); }
+.cel-aside__actions { display: flex; flex-direction: column; gap: 10px; }
+.cel-aside__actions .btn { padding-inline: 14px; line-height: 1.25; text-align: center; }
+.cel-aside__dir { display: inline-block; margin-top: 14px; }
 
 /* ---------- Cards ---------- */
 .card-grid { display: grid; gap: var(--space-lg); margin-top: var(--space-lg); }
 .card-grid--2 { grid-template-columns: repeat(2, 1fr); }
 .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.card-grid--prayer { align-items: start; }
 .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
 .tab-card { background: var(--linen); border: 1px solid var(--hairline); padding: 28px; box-shadow: var(--shadow-1); position: relative; display: flex; flex-direction: column; transition: border-color .3s; }
 .tab-card:hover { border-color: var(--gold); }
@@ -452,7 +476,8 @@ button { font: inherit; cursor: pointer; }
 .footer__top:hover { color: var(--gold); }
 
 /* ---------- Reveal on scroll ---------- */
-.js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.js .hero .reveal { transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
 .js .reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -463,16 +488,26 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- Responsive ---------- */
 /* With the full menu showing, the name alone is enough — the links need the room */
-@media (min-width: 1280px) { .nav__brand-sub { display: none; } }
+@media (min-width: 1024px) { .nav__brand-sub { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root { --margin: 1.75rem; }
+  .nav__links { gap: 16px; }
+  .nav__links a:not(.btn) { font-size: 11px; letter-spacing: .08em; white-space: nowrap; }
+  .nav__links .btn--sm { padding: 0 14px; font-size: 11px; white-space: nowrap; }
+  .lang { margin-left: 16px; }
+  .lang__btn { white-space: nowrap; }
+}
 @media (min-width: 1280px) and (max-width: 1439px) {
   .nav__links { gap: 20px; }
   .lang { margin-left: 20px; }
 }
 
-/* Below laptop width the links fold into the menu button — translated labels need the room */
-@media (max-width: 1279px) {
+/* Below 1024px the links fold into the menu drawer and Celebrations stacks */
+@media (max-width: 1023px) {
+  :root { --margin: 2rem; }
   .nav__toggle { display: flex; margin-left: 10px; }
   .lang { margin-left: auto; }
+  .lang__btn { min-height: 44px; min-width: 44px; justify-content: center; padding: 8px 6px; }
   .nav__links {
     position: fixed; inset: var(--nav-h) 0 auto; flex-direction: column; align-items: stretch; gap: 0;
     background: var(--vellum); border-bottom: 1px solid var(--hairline); box-shadow: var(--shadow-2);
@@ -485,23 +520,39 @@ button { font: inherit; cursor: pointer; }
   .nav__links a:not(.btn) { display: block; padding: 14px 0; color: var(--ink) !important; border-bottom: 1px solid var(--hairline); background: none; font-size: 13px; }
   .nav__links li:last-child { padding-top: 16px; }
   .nav__links .btn { width: 100%; }
-  .card-grid--4 { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 1023px) {
-  :root { --margin: 2rem; }
+  .cel-layout { grid-template-columns: 1fr; max-width: 640px; }
+  .cel-aside { position: static; }
   .card-grid--3 { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; }
+  .card-grid--4 { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 767px) {
   :root { --margin: 1.25rem; --nav-h: 60px; }
   .section { padding: var(--space-2xl) 0; }
   .lang__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lang__btn { gap: 6px; padding: 8px; }
   .lang__btn .flag { width: 21px; height: 14px; }
-  .lang__panel { right: -52px; }
+  .lang__panel { right: -48px; }
   .lang__panel::before { right: 62px; }
-  .hero__dates { grid-template-columns: 1fr; gap: var(--space-md); }
-  .hero__actions .btn { flex: 1 1 100%; }
+  .hero { padding: calc(var(--nav-h) + 18px) var(--margin) 36px; min-height: 100svh; }
+  .hero__place { font-size: 10.5px; letter-spacing: .2em; margin-bottom: 4px; }
+  .hero__rite { font-size: 18px; margin-bottom: 2px; }
+  .hero__name { font-size: clamp(34px, 10vw, 46px); margin-bottom: 12px; }
+  .hero__quote { margin-bottom: 14px; }
+  .hero__quote p { font-size: 17px; line-height: 1.38; margin-bottom: 4px; }
+  .hero__dates { grid-template-columns: 1fr; gap: 10px; margin: 14px auto; padding-top: 14px; }
+  .hero__sep { display: none; }
+  .hero__when.is-done { padding-bottom: 10px; border-bottom: 1px solid #C5A85C26; }
+  .hero__when.is-done .hero__when-year, .hero__when.is-done .hero__when-meta { display: none; }
+  .hero__when.is-done .hero__when-date { font-size: 17px; }
+  .hero__when.is-done .hero__when-done { margin-top: 6px !important; font-size: 13px; padding: 2px 10px; }
+  .hero__when-date { font-size: 20px; }
+  .hero__when-year { font-size: 15px; }
+  .hero__when-meta { font-size: 12.5px; margin-top: 4px !important; }
+  .countdown-wrap { gap: 6px; margin-bottom: 16px; }
+  .countdown__caption { font-size: 14.5px; }
+  .hero__actions { gap: 10px; }
+  .hero__actions .btn { flex: 1 1 100%; min-height: 44px; }
   .card-grid--2, .card-grid--4 { grid-template-columns: 1fr; }
   .letter { padding: 44px 22px 32px; }
   .letter__head { gap: 16px; }
