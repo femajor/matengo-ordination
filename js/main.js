@@ -8,7 +8,7 @@ const ORDINATION = {
   portrait: "images/felix-small.jpg",   // the gold initial shows until it loads, or if it can't; "" for initial only
 
   // Links that open when set; while "" the Media cards say "coming soon"
-  livestream: "",                       // YouTube live link
+  livestream: "https://www.youtube.com/live/lSYJS3yLwuk", // YouTube live link
   gallery: "",                          // photo & video galleries
   sharedAlbum: "",                      // album guests can upload to
 
@@ -16,11 +16,13 @@ const ORDINATION = {
   rsvpForm: "https://docs.google.com/forms/d/e/1FAIpQLSdHCJzoiHLxNh2svcJQMOfn0jXbz5-fJGuDUt6pwfPGgqBRWg/viewform",
 
   // Dates are YYYY-MM-DD; times are 24h "HH:MM", or "" while still to be confirmed.
+  // booklet (optional) links the Mass booklet PDF for that celebration.
   // place is a key in js/i18n.js ("place.eugene", "place.peace"); titles/descriptions are "cel.<id>.title/desc".
   celebrations: [
     { id: "diaconate", main: true, date: "2026-11-21", time: "10:30", doors: "09:00",
       place: "eugene", address: "Viale delle Belle Arti, 10, 00196 Rome",
-      maps: "https://maps.google.com/?q=Basilica+di+Sant'Eugenio+Roma" },
+      maps: "https://maps.google.com/?q=Basilica+di+Sant'Eugenio+Roma",
+      booklet: "https://multimedia.opusdei.org/doc/pdf/ordenaciones%20diaconales%202026_web20261111093855098295.pdf" },
     { id: "diaconate-thanks", date: "2026-11-22", time: "",
       place: "peace", address: "Viale Bruno Buozzi 75, Rome",
       maps: "https://maps.google.com/?q=Viale+Bruno+Buozzi+75+Roma" },
@@ -147,7 +149,8 @@ const ORDINATION = {
           <p class="step__time">${when}</p>
           <p class="step__place"><strong>${t(`place.${c.place}`)}</strong><br>${html(c.address)}</p>
           <p class="step__desc">${t(`cel.${c.id}.desc`)}</p>
-          <a class="step__link" href="${html(c.maps)}" target="_blank" rel="noopener">${t("cel.directions")}&nbsp;↗</a>
+          <a class="step__link" href="${html(c.maps)}" target="_blank" rel="noopener">${t("cel.directions")}&nbsp;↗</a>${c.booklet ? `
+          <a class="step__link" href="${html(c.booklet)}" target="_blank" rel="noopener">${t("cel.booklet")}&nbsp;↗</a>` : ""}
         </li>`;
     }).join("");
     $$(".reveal", stepsEl).forEach(el => animate ? observeReveal(el) : el.classList.add("is-in"));
